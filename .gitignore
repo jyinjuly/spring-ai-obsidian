@@ -1,0 +1,8 @@
+# 忽略个人UI状态，避免无意义的提交
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# 忽略系统缓存和回收站
+.obsidian/cache/
+.trash/
+.DS_Store
