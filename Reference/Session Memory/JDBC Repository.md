@@ -169,7 +169,7 @@ JdbcSessionRepository.builder()
 | 属性 | 默认值 | 说明 |
 | --- | --- | --- |
 | `spring.ai.session.time-to-live` | `60d` | 服务自己创建、未自带存活时间的会话的存活时间；任意 `Duration`，例如 `2h` 或 `30d`。 |
-| `spring.ai.session.allow-system-messages` | `false` | 是否允许把 `SystemMessage` 存入会话；见 [系统消息](https://docs.spring.io/spring-ai/reference/api/session/system-messages.html)。 |
+| `spring.ai.session.allow-system-messages` | `false` | 是否允许把 `SystemMessage` 存入会话；见 [[System Messages]]。 |
 | `spring.ai.session.repository.jdbc.initialize-schema` | `embedded` | 何时运行模式脚本：`embedded`（H2 之类的内嵌数据库）、`always` 或 `never`。 |
 | `spring.ai.session.repository.jdbc.schema` | `classpath:org/springframework/ai/session/jdbc/schema-@@platform@@.sql` | 模式脚本；`@@platform@@` 会解析为检测到的数据库。 |
 | `spring.ai.session.repository.jdbc.platform` | 自动检测 | 覆盖用于解析 `@@platform@@` 的平台检测结果。 |
@@ -180,7 +180,7 @@ JdbcSessionRepository.builder()
 > | Property | Default | Description |
 > | --- | --- | --- |
 > | `spring.ai.session.time-to-live` | `60d` | The time to live of a session the service creates without one of its own; any `Duration`, such as `2h` or `30d`. |
-> | `spring.ai.session.allow-system-messages` | `false` | Whether a `SystemMessage` may be stored in a session; see [System Messages](https://docs.spring.io/spring-ai/reference/api/session/system-messages.html). |
+> | `spring.ai.session.allow-system-messages` | `false` | Whether a `SystemMessage` may be stored in a session; see [[System Messages]]. |
 > | `spring.ai.session.repository.jdbc.initialize-schema` | `embedded` | When the schema script runs: `embedded` (an embedded database such as H2), `always` or `never`. |
 > | `spring.ai.session.repository.jdbc.schema` | `classpath:org/springframework/ai/session/jdbc/schema-@@platform@@.sql` | The schema script; `@@platform@@` resolves to the detected database. |
 > | `spring.ai.session.repository.jdbc.platform` | detected | Overrides the platform detection used to resolve `@@platform@@`. |

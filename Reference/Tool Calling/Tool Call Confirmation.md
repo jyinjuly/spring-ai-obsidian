@@ -31,10 +31,10 @@ translated_at: 2026-12-14
 
 ## 工作原理（How It Works）
 
-确认检查位于 `ToolCallingManager` 中，也就是执行工具调用的那个组件。该管理器的每个调用方都会得到它，包括 `ToolCallingAdvisor` 的循环、自定义循环，以及[用户控制的执行](https://docs.spring.io/spring-ai/reference/api/tools.html#user-controlled-tool-execution)。
+确认检查位于 `ToolCallingManager` 中，也就是执行工具调用的那个组件。该管理器的每个调用方都会得到它，包括 `ToolCallingAdvisor` 的循环、自定义循环，以及[[Tool Calling#用户控制的工具执行（User-Controlled Tool Execution）|用户控制的执行]]。
 
 > [!quote]- 英文原文
-> The confirmation check lives in the `ToolCallingManager`, the component that executes tool calls. Every caller of the manager gets it, including the `ToolCallingAdvisor` loop, custom loops and [user-controlled execution](https://docs.spring.io/spring-ai/reference/api/tools.html#user-controlled-tool-execution).
+> The confirmation check lives in the `ToolCallingManager`, the component that executes tool calls. Every caller of the manager gets it, including the `ToolCallingAdvisor` loop, custom loops and [[Tool Calling#用户控制的工具执行（User-Controlled Tool Execution）|user-controlled execution]].
 
 1. 模型回复一个或多个工具调用。
 
@@ -391,10 +391,10 @@ String answer = chatClient.prompt()
 ### 由聊天记忆 advisor 保存对话（A Chat Memory Advisor Keeps the Conversation）
 
 > [!note] 说明
-> `MessageChatMemoryAdvisor` 与 `ChatMemory` API 自 2.1.0 起已废弃，将在 3.0.0 移除，改用[会话记忆](https://docs.spring.io/spring-ai/reference/api/session.html)；参见[迁移到会话记忆](https://docs.spring.io/spring-ai/reference/api/chat-memory.html#chat-memory-migration)。
+> `MessageChatMemoryAdvisor` 与 `ChatMemory` API 自 2.1.0 起已废弃，将在 3.0.0 移除，改用[[Session Memory|会话记忆]]；参见[迁移到会话记忆](https://docs.spring.io/spring-ai/reference/api/chat-memory.html#chat-memory-migration)。
 
 > [!quote]- 英文原文
-> `MessageChatMemoryAdvisor` and the `ChatMemory` API are deprecated since 2.1.0, for removal in 3.0.0, in favor of [session memory](https://docs.spring.io/spring-ai/reference/api/session.html); see [Migrating to Session Memory](https://docs.spring.io/spring-ai/reference/api/chat-memory.html#chat-memory-migration).
+> `MessageChatMemoryAdvisor` and the `ChatMemory` API are deprecated since 2.1.0, for removal in 3.0.0, in favor of [[Session Memory|session memory]]; see [Migrating to Session Memory](https://docs.spring.io/spring-ai/reference/api/chat-memory.html#chat-memory-migration).
 
 记忆里已经持有用户消息与那个暂停的回复。只发送工具结果，也就是历史中的最后一条消息：
 
@@ -414,10 +414,10 @@ String answer = chatClient.prompt()
     .content();
 ```
 
-这在记忆 advisor 位于[循环之外](https://docs.spring.io/spring-ai/reference/api/tools.html#outside-the-loop)（默认）与[循环之内](https://docs.spring.io/spring-ai/reference/api/tools.html#inside-the-loop)两种情况下都成立。两种情况中，记忆最终都依次持有用户消息、带工具调用的回复、工具结果与最终答案，这正是模型提供商所期望的顺序。
+这在记忆 advisor 位于[[Tool Calling#循环之外（默认）（Outside the Loop (default)）|循环之外]]（默认）与[[Tool Calling#循环之内（Inside the Loop）|循环之内]]两种情况下都成立。两种情况中，记忆最终都依次持有用户消息、带工具调用的回复、工具结果与最终答案，这正是模型提供商所期望的顺序。
 
 > [!quote]- 英文原文
-> This works with the memory advisor [outside the loop](https://docs.spring.io/spring-ai/reference/api/tools.html#outside-the-loop) (the default) and [inside the loop](https://docs.spring.io/spring-ai/reference/api/tools.html#inside-the-loop). In both cases the memory ends up with the user message, the reply with the tool calls, the tool results and the final answer, which is the order model providers expect.
+> This works with the memory advisor [[Tool Calling#循环之外（默认）（Outside the Loop (default)）|outside the loop]] (the default) and [[Tool Calling#循环之内（Inside the Loop）|inside the loop]]. In both cases the memory ends up with the user message, the reply with the tool calls, the tool results and the final answer, which is the order model providers expect.
 
 ### 包含多个回合的轮次（Turns With Several Rounds）
 
@@ -454,10 +454,10 @@ ChatClient chatClient = ChatClient.builder(chatModel)
     .build();
 ```
 
-这样自动注册的 `ToolCallingAdvisor` 就只转发每个回合的最新消息，把历史留给记忆。若你自行注册 `ToolCallingAdvisor`，请在其 builder 上调用 `disableInternalConversationHistory()`。恢复方式见 [[#由聊天记忆 advisor 保存对话（A Chat Memory Advisor Keeps the Conversation）|由聊天记忆 advisor 保存对话]]。在循环之内，记忆会保存工具调用与工具结果，因此请确认你的 `ChatMemoryRepository` 支持它们。参见[工具调用：循环之内](https://docs.spring.io/spring-ai/reference/api/tools.html#inside-the-loop)。
+这样自动注册的 `ToolCallingAdvisor` 就只转发每个回合的最新消息，把历史留给记忆。若你自行注册 `ToolCallingAdvisor`，请在其 builder 上调用 `disableInternalConversationHistory()`。恢复方式见 [[#由聊天记忆 advisor 保存对话（A Chat Memory Advisor Keeps the Conversation）|由聊天记忆 advisor 保存对话]]。在循环之内，记忆会保存工具调用与工具结果，因此请确认你的 `ChatMemoryRepository` 支持它们。参见[[Tool Calling#循环之内（Inside the Loop）|工具调用：循环之内]]。
 
 > [!quote]- 英文原文
-> The auto-registered `ToolCallingAdvisor` then forwards only the newest message of each round and leaves the history to the memory. If you register the `ToolCallingAdvisor` yourself, call `disableInternalConversationHistory()` on its builder. Resume as shown in [[#由聊天记忆 advisor 保存对话（A Chat Memory Advisor Keeps the Conversation）|A Chat Memory Advisor Keeps the Conversation]]. Inside the loop, the memory stores tool calls and tool results, so check that your `ChatMemoryRepository` supports them. See [Tool Calling: Inside the Loop](https://docs.spring.io/spring-ai/reference/api/tools.html#inside-the-loop).
+> The auto-registered `ToolCallingAdvisor` then forwards only the newest message of each round and leaves the history to the memory. If you register the `ToolCallingAdvisor` yourself, call `disableInternalConversationHistory()` on its builder. Resume as shown in [[#由聊天记忆 advisor 保存对话（A Chat Memory Advisor Keeps the Conversation）|A Chat Memory Advisor Keeps the Conversation]]. Inside the loop, the memory stores tool calls and tool results, so check that your `ChatMemoryRepository` supports them. See [[Tool Calling#循环之内（Inside the Loop）|Tool Calling: Inside the Loop]].
 
 ### 直接返回（Return Direct）
 
@@ -468,10 +468,10 @@ ChatClient chatClient = ChatClient.builder(chatModel)
 
 ### 工具调用上限（Tool Call Limits）
 
-[工具调用上限](https://docs.spring.io/spring-ai/reference/api/tools.html#tool-call-limits)作用于被允许的调用。恢复时，管理器统计它在提示词中找到的当前轮次的调用数，因此不含该轮次更早回合的提示词会数到更少的调用。上限被突破时，管理器把 `ToolCallLimitExceededException` 抛给你的应用，因为此时没有循环可以把它变成一条回复。
+[[Tool Calling#工具调用上限（Tool Call Limits）|工具调用上限]]作用于被允许的调用。恢复时，管理器统计它在提示词中找到的当前轮次的调用数，因此不含该轮次更早回合的提示词会数到更少的调用。上限被突破时，管理器把 `ToolCallLimitExceededException` 抛给你的应用，因为此时没有循环可以把它变成一条回复。
 
 > [!quote]- 英文原文
-> [Tool call limits](https://docs.spring.io/spring-ai/reference/api/tools.html#tool-call-limits) apply to the allowed calls. On resumption the manager counts the calls of the current turn that it finds in the prompt, so a prompt without the turn’s earlier rounds counts fewer calls. When a limit is exceeded, the manager throws `ToolCallLimitExceededException` to your application, since there is no loop to turn it into a reply.
+> [[Tool Calling#工具调用上限（Tool Call Limits）|Tool call limits]] apply to the allowed calls. On resumption the manager counts the calls of the current turn that it finds in the prompt, so a prompt without the turn’s earlier rounds counts fewer calls. When a limit is exceeded, the manager throws `ToolCallLimitExceededException` to your application, since there is no loop to turn it into a reply.
 
 ## 安全注意事项（Security Considerations）
 
@@ -512,15 +512,15 @@ ChatClient chatClient = ChatClient.builder(chatModel)
 
 ## 工具搜索工具（Tool Search Tool）
 
-工具调用确认可与 [Tool Search Tool](https://docs.spring.io/spring-ai/reference/api/tools/tool-search-tool.html) 一起工作。搜索所揭示的工具会带上它们的元数据，因此一个被揭示出来、标记了 `requiresConfirmation` 的工具会像其他工具一样让循环暂停。恢复时使用的提示词要携带你完整的工具集，也就是你在 `ChatClient` 上配置的同一套。
+工具调用确认可与 [[Tool Search Tool]] 一起工作。搜索所揭示的工具会带上它们的元数据，因此一个被揭示出来、标记了 `requiresConfirmation` 的工具会像其他工具一样让循环暂停。恢复时使用的提示词要携带你完整的工具集，也就是你在 `ChatClient` 上配置的同一套。
 
 > [!quote]- 英文原文
-> Tool call confirmation works with the [Tool Search Tool](https://docs.spring.io/spring-ai/reference/api/tools/tool-search-tool.html). Tools the search discloses carry their metadata, so a disclosed tool marked `requiresConfirmation` pauses the loop like any other. Resume with a prompt that carries your full tool set, the same one you configured on the `ChatClient`.
+> Tool call confirmation works with the [[Tool Search Tool]]. Tools the search discloses carry their metadata, so a disclosed tool marked `requiresConfirmation` pauses the loop like any other. Resume with a prompt that carries your full tool set, the same one you configured on the `ChatClient`.
 
-与任何[[#包含多个回合的轮次（Turns With Several Rounds）|包含多个回合的轮次]]一样，循环只返回那个暂停的回复，不返回它之前的搜索回合。当记忆 advisor 位于[循环之内](https://docs.spring.io/spring-ai/reference/api/tools.html#inside-the-loop)时，记忆会保留这些回合，被揭示的工具在恢复之后也会再次提供。否则模型只会再次看到搜索工具，并在需要另一个工具时重新搜索。
+与任何[[#包含多个回合的轮次（Turns With Several Rounds）|包含多个回合的轮次]]一样，循环只返回那个暂停的回复，不返回它之前的搜索回合。当记忆 advisor 位于[[Tool Calling#循环之内（Inside the Loop）|循环之内]]时，记忆会保留这些回合，被揭示的工具在恢复之后也会再次提供。否则模型只会再次看到搜索工具，并在需要另一个工具时重新搜索。
 
 > [!quote]- 英文原文
-> The loop returns only the paused reply, not the search rounds before it, as for any [[#包含多个回合的轮次（Turns With Several Rounds）|turn with several rounds]]. With the memory advisor [inside the loop](https://docs.spring.io/spring-ai/reference/api/tools.html#inside-the-loop), the memory keeps those rounds, and the disclosed tools are offered again after the resumption. Otherwise the model sees only the search tool again and searches anew if it needs another tool.
+> The loop returns only the paused reply, not the search rounds before it, as for any [[#包含多个回合的轮次（Turns With Several Rounds）|turn with several rounds]]. With the memory advisor [[Tool Calling#循环之内（Inside the Loop）|inside the loop]], the memory keeps those rounds, and the disclosed tools are offered again after the resumption. Otherwise the model sees only the search tool again and searches anew if it needs another tool.
 
 ## 自定义工具调用管理器（Custom Tool Calling Managers）
 
@@ -531,22 +531,22 @@ ChatClient chatClient = ChatClient.builder(chatModel)
 
 ## 另见（See Also）
 
-- [工具调用：用户控制的执行](https://docs.spring.io/spring-ai/reference/api/tools.html#user-controlled-tool-execution) —— 由你自己驱动整个循环
+- [[Tool Calling#用户控制的工具执行（User-Controlled Tool Execution）|工具调用：用户控制的执行]] —— 由你自己驱动整个循环
 
-- [ToolCallingAdvisor](https://docs.spring.io/spring-ai/reference/api/tools/tool-calling-advisor.html) —— 会暂停的那个循环
+- [[ToolCallingAdvisor]] —— 会暂停的那个循环
 
-- [工具调用：记忆与工具循环](https://docs.spring.io/spring-ai/reference/api/tools.html#memory-and-the-tool-loop) —— 记忆 advisor 的放置位置
+- [[Tool Calling#记忆与工具循环（Memory and the Tool Loop）|工具调用：记忆与工具循环]] —— 记忆 advisor 的放置位置
 
-- [Tool Search Tool](https://docs.spring.io/spring-ai/reference/api/tools/tool-search-tool.html) —— 渐进式工具揭示
+- [[Tool Search Tool]] —— 渐进式工具揭示
 
 > [!quote]- 英文原文
-> - [Tool Calling: User-Controlled Tool Execution](https://docs.spring.io/spring-ai/reference/api/tools.html#user-controlled-tool-execution) — driving the whole loop yourself
+> - [[Tool Calling#用户控制的工具执行（User-Controlled Tool Execution）|Tool Calling: User-Controlled Tool Execution]] — driving the whole loop yourself
 >
-> - [ToolCallingAdvisor](https://docs.spring.io/spring-ai/reference/api/tools/tool-calling-advisor.html) — the loop that pauses
+> - [[ToolCallingAdvisor]] — the loop that pauses
 >
-> - [Tool Calling: Memory and the Tool Loop](https://docs.spring.io/spring-ai/reference/api/tools.html#memory-and-the-tool-loop) — memory advisor placement
+> - [[Tool Calling#记忆与工具循环（Memory and the Tool Loop）|Tool Calling: Memory and the Tool Loop]] — memory advisor placement
 >
-> - [Tool Search Tool](https://docs.spring.io/spring-ai/reference/api/tools/tool-search-tool.html) — progressive tool disclosure
+> - [[Tool Search Tool]] — progressive tool disclosure
 
 ---
 

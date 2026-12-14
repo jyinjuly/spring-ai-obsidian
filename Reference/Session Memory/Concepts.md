@@ -138,7 +138,7 @@ SessionEvent progress = SessionEvent.builder()
 | `UserMessage` | 否 | 真实的用户输入；它开启一个轮次 | 随其轮次一起被覆盖 |
 | `AssistantMessage` | 否 | agent 的回复，可带工具调用 | 随其轮次一起被覆盖，绝不与它的工具结果分离 |
 | `ToolResponseMessage` | 否 | 工具的输出 | 随其轮次一起被覆盖 |
-| `SystemMessage` | 否 | 已存储的系统提示词：属于配置而非对话；存储它是可选项 | 最新的会固定在视图最前，更早的会被覆盖；绝不参与摘要。见 [System Messages](https://docs.spring.io/spring-ai/reference/api/session/system-messages.html) |
+| `SystemMessage` | 否 | 已存储的系统提示词：属于配置而非对话；存储它是可选项 | 最新的会固定在视图最前，更早的会被覆盖；绝不参与摘要。见 [[System Messages]] |
 | `UserMessage` | 是 | 开启摘要轮次的影子提示词 | 由普通窗口固定；被下一个摘要替换并覆盖 |
 | `AssistantMessage` | 是 | 结束摘要轮次的摘要 | 同上；其文本作为先前的摘要提供给下一次摘要 |
 
@@ -148,7 +148,7 @@ SessionEvent progress = SessionEvent.builder()
 > | `UserMessage` | no | Real user input; it starts a turn | Covered with its turn |
 > | `AssistantMessage` | no | The agent’s reply, with or without tool calls | Covered with its turn, never separated from its tool results |
 > | `ToolResponseMessage` | no | A tool’s output | Covered with its turn |
-> | `SystemMessage` | no | A stored system prompt: configuration, not conversation; storing one is opt-in | The latest one is pinned first in the view, earlier ones are covered; never summarized. See [System Messages](https://docs.spring.io/spring-ai/reference/api/session/system-messages.html) |
+> | `SystemMessage` | no | A stored system prompt: configuration, not conversation; storing one is opt-in | The latest one is pinned first in the view, earlier ones are covered; never summarized. See [[System Messages]] |
 > | `UserMessage` | yes | The shadow prompt that opens a summary turn | Pinned by a plain window; replaced and covered by the next summary |
 > | `AssistantMessage` | yes | The summary that closes a summary turn | As above; its text is fed to the next summary as the prior summary |
 
@@ -255,7 +255,7 @@ int removed = sessionService.deleteExpiredSessions(Instant.now());
 | `getEvents(id, filter)`, `getEvents(id)` | 返回[[Event Filtering]]选中的事件，按日志顺序排列；不带过滤器时返回整个日志。 |
 | `getMessages(id)`, `getActiveMessages(id)` | 返回整个日志或活动视图中的消息。 |
 | `searchEvents(id, query)` | 在全日志中做关键字搜索，按页返回命中的消息事件；见 [[Recall]]。 |
-| `compact(id, trigger, strategy)` | 在活动视图上评估触发器，触发后运行策略并记录结果。见 [Compaction](https://docs.spring.io/spring-ai/reference/api/session/compaction.html)。 |
+| `compact(id, trigger, strategy)` | 在活动视图上评估触发器，触发后运行策略并记录结果。见 [[Compaction]]。 |
 | `delete(id)` | 删除会话及其事件。没有墓碑记录。 |
 | `deleteExpiredSessions(before)` | 删除在指定时刻之前过期的所有会话及其事件，并返回数量。会话不会被自动清扫：请从调度器调用它。 |
 
@@ -271,7 +271,7 @@ int removed = sessionService.deleteExpiredSessions(Instant.now());
 > | `getEvents(id, filter)`, `getEvents(id)` | The events a [[Event Filtering]] selects, in log order; the whole log without one. |
 > | `getMessages(id)`, `getActiveMessages(id)` | The messages of the whole log, or of the active view. |
 > | `searchEvents(id, query)` | The message events a keyword search finds in the whole log, a page at a time; see [[Recall]]. |
-> | `compact(id, trigger, strategy)` | Evaluates the trigger on the active view and, when it fires, runs the strategy and records the result. See [Compaction](https://docs.spring.io/spring-ai/reference/api/session/compaction.html). |
+> | `compact(id, trigger, strategy)` | Evaluates the trigger on the active view and, when it fires, runs the strategy and records the result. See [[Compaction]]. |
 > | `delete(id)` | Deletes the session and its events. There is no tombstone. |
 > | `deleteExpiredSessions(before)` | Deletes every session that expired before the instant, with their events, and returns the count. Sessions are not swept automatically: call it from a scheduler. |
 
