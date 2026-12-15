@@ -4,5 +4,6 @@
 
 # 忽略系统缓存和回收站
 .obsidian/cache/
+.obsidian/graph.json
 .trash/
 .DS_Store
