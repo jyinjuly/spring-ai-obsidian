@@ -7,3 +7,5 @@
 .obsidian/graph.json
 .trash/
 .DS_Store
+*/.idea/
+**/target/

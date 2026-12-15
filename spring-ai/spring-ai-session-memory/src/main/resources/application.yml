@@ -1,0 +1,27 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: spring-ai-session-memory
+  datasource:
+    url: jdbc:postgresql://localhost:5432/nongfuai
+    username: nongfuai
+    password: nongfuai#123
+    driver-class-name: org.postgresql.Driver
+  ai:
+    deepseek:
+      api-key: sk-b35be0016d0a4b67a4bf9d77051eab81
+      chat:
+        model: deepseek-flash
+    session:
+      repository:
+        jdbc:
+          initialize-schema: always
+
+  http:
+    clients:
+      imperative:
+        factory: jdk
+      reactive:
+        connector: jdk

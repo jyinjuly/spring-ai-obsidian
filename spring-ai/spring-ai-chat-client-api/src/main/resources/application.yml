@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spring-ai-chat-client-api
+  ai:
+    deepseek:
+      api-key: sk-b35be0016d0a4b67a4bf9d77051eab81
+      chat:
+        model: deepseek-v4-flash
+    anthropic:
+      api-key: sk-api-ZO3i09BlmBJ8etB-UQlBaME_2tnyDxRJb887imiEX7yjO4x1Lft8pyTvfv5XHXuXwMB65CX3sz9VVuSC_gE7GRwvM7COCqOVqY-zcv46hZeo9BCEH3u8ApA
+      base-url: https://api.minimaxi.com/anthropic
+      chat:
+        model: MiniMax-M3
+    openai:
+      api-key: 751f0bc974e64b649cc90268da3aeb08.zOcJG3yimD67BXmZ
+      base-url: https://open.bigmodel.cn/api/paas/v4
+      chat:
+        model: glm-5.2
+      embedding:
+        model: embedding-3
+
+  http:
+    clients:
+      imperative:
+        factory: jdk
+      reactive:
+        connector: jdk
+
+logging:
+  level:
+    org:
+      springframework:
+        ai:
+          chat:
+            client:
+              advisor: DEBUG

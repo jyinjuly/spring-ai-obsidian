@@ -1,0 +1,18 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: spring-ai-model-evaluation
+  ai:
+    deepseek:
+      api-key: sk-b35be0016d0a4b67a4bf9d77051eab81
+      chat:
+        model: deepseek-v4-flash
+
+  http:
+    clients:
+      imperative:
+        factory: jdk
+      reactive:
+        connector: jdk
