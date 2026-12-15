@@ -1,0 +1,50 @@
+{
+  "trigger": "@@",
+  "uriTemplate": "jetbrains://idea/navigate/reference?project=spring-ai&fqn={fqn}",
+  "jetbrainsProduct": "idea",
+  "codeRoot": "C:/Users/tengeer/workspace/spring-ai",
+  "scanRoots": "",
+  "skipDirs": ".git\n.idea",
+  "useGitignore": true,
+  "editors": [
+    {
+      "name": "IntelliJ IDEA",
+      "template": "jetbrains://idea/navigate/reference?project=spring-ai&fqn={fqn}"
+    }
+  ],
+  "hiddenPresets": [
+    "github",
+    "gitlab"
+  ],
+  "presetsInitialized": true,
+  "recentPresets": [
+    "jetbrains",
+    "u:0"
+  ],
+  "askOnInsert": false,
+  "showStatusBar": false,
+  "showRibbonIcon": true,
+  "enabledLanguages": [
+    "csharp",
+    "typescript",
+    "javascript",
+    "python",
+    "java",
+    "cpp",
+    "php",
+    "go",
+    "rust"
+  ],
+  "languagesFile": "code-languages.json",
+  "disabledKinds": [],
+  "autoRefresh": true,
+  "hoverPreview": true,
+  "hoverBefore": 3,
+  "hoverAfter": 20,
+  "markStaleLinks": true,
+  "minChars": 1,
+  "maxResults": 12,
+  "maxFileSizeKb": 2048,
+  "contextMenu": true,
+  "linkPrecedence": 20
+}
