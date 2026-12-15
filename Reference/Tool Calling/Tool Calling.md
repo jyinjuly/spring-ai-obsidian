@@ -70,10 +70,10 @@ Spring AI 2.0 把工具调用循环变成 `ChatClient` advisor 链中一等公�
 > This architecture replaces the per-`ChatModel` tool execution loops of Spring AI 1.x. Calling `ChatModel` directly is still supported for low-level use cases — see [[ChatModel Tool Calling]].
 
 > [!note] 说明
-> 查看 [Chat Model Comparisons](https://docs.spring.io/spring-ai/reference/api/chat/comparison.html)，了解哪些模型支持工具调用。
+> 查看 [[Chat Models Comparison|Chat Model Comparisons]]，了解哪些模型支持工具调用。
 
 > [!quote]- 英文原文
-> Check the [Chat Model Comparisons](https://docs.spring.io/spring-ai/reference/api/chat/comparison.html) to see which models support tool calling.
+> Check the [[Chat Models Comparison|Chat Model Comparisons]] to see which models support tool calling.
 
 ## 快速开始（Quick Start）
 
