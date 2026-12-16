@@ -4,11 +4,20 @@ server:
 spring:
   application:
     name: spring-ai-tool-calling
+  datasource:
+    url: jdbc:postgresql://localhost:5432/nongfuai
+    username: nongfuai
+    password: nongfuai#123
+    driver-class-name: org.postgresql.Driver
   ai:
     deepseek:
       api-key: sk-b35be0016d0a4b67a4bf9d77051eab81
       chat:
         model: deepseek-v4-flash
+    session:
+      repository:
+        jdbc:
+          initialize-schema: always
 
   http:
     clients:

@@ -2,7 +2,7 @@
   "trigger": "@@",
   "uriTemplate": "jetbrains://idea/navigate/reference?project=spring-ai&fqn={fqn}",
   "jetbrainsProduct": "idea",
-  "codeRoot": "C:/Users/tengeer/workspace/spring-ai",
+  "codeRoot": "C:/Users/tengeer/Desktop/spring-ai-obsidian/spring-ai",
   "scanRoots": "",
   "skipDirs": ".git\n.idea",
   "useGitignore": true,
