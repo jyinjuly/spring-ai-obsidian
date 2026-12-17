@@ -82,7 +82,7 @@ Spring AI 2.0 把工具调用循环变成 `ChatClient` advisor 链中一等公�
 > [!quote]- 英文原文
 > Define a tool by annotating a method with `@Tool`:
 
-[DateTimeTools](jetbrains://idea/navigate/reference?project=spring-ai&fqn=com.tengeer.springai.toolcalling.tools.DateTimeTools)
+[DateTimeTools](idea-nav://idea/navigate/reference?project=spring-ai&fqn=com.tengeer.springai.toolcalling.tools.DateTimeTools)  ^kzaabz
 
 ```java
 import org.springframework.ai.tool.annotation.Tool;
@@ -108,7 +108,7 @@ class DateTimeTools {
 > [!quote]- 英文原文
 > Pass the tools to `ChatClient` via `.tools()` and ask a question that requires them:
 
-[setAlarm](jetbrains://idea/navigate/reference?project=spring-ai&fqn=com.tengeer.springai.toolcalling.ToolCallingTest.setAlarm)
+[setAlarm](idea-nav://idea/navigate/reference?project=spring-ai&fqn=com.tengeer.springai.toolcalling.ToolCallingTest.setAlarm)  ^926psk
 
 ```java
 ChatModel chatModel = ...

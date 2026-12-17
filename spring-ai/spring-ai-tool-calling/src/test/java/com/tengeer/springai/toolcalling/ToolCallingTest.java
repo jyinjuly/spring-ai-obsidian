@@ -26,6 +26,9 @@ public class ToolCallingTest {
                 .build();
     }
 
+    /**
+     * [Tool Calling](obsidian://adv-uri?vault=spring-ai-obsidian&filepath=Reference%2FTool%20Calling%2FTool%20Calling.md&block=926psk)
+     */
     @Test
     void setAlarm() {
         String sessionId = UUID.randomUUID().toString();
