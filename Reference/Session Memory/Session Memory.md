@@ -11,10 +11,10 @@ translated_at: 2026-12-14
 
 # 会话记忆（Session Memory）
 
-会话记忆把一段对话保存为只追加的事件日志，并从这份日志的一个视图构建模型所看到的提示词。[Chat Memory](https://docs.spring.io/spring-ai/reference/api/chat-memory.html) 按 conversation id 存储一份扁平的消息列表；相比之下，会话为长时间对话中的 agent 补充了它需要的东西：
+会话记忆把一段对话保存为只追加的事件日志，并从这份日志的一个视图构建模型所看到的提示词。[[Chat Memory]] 按 conversation id 存储一份扁平的消息列表；相比之下，会话为长时间对话中的 agent 补充了它需要的东西：
 
 > [!quote]- 英文原文
-> Session memory keeps a conversation as an append-only log of events, and builds the prompt the model sees from a view of that log. Where [Chat Memory](https://docs.spring.io/spring-ai/reference/api/chat-memory.html) stores a flat list of messages per conversation id, a session adds what an agent needs over a long conversation:
+> Session memory keeps a conversation as an append-only log of events, and builds the prompt the model sees from a view of that log. Where [[Chat Memory]] stores a flat list of messages per conversation id, a session adds what an agent needs over a long conversation:
 
 - **结构化事件。** 每条消息都是一个 `SessionEvent`，带有 id、时间戳、所属会话与元数据；其他事件类型把发生的事记录在同一份日志里。
 

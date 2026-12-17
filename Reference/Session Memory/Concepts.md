@@ -159,10 +159,10 @@ SessionEvent progress = SessionEvent.builder()
 
 ## 轮次（Turn）
 
-轮次是对话的原子单位：一条用户消息，加上直到下一条用户消息之前的全部内容，也就是 assistant 回复、工具调用和工具结果。它也是[聊天记忆](https://docs.spring.io/spring-ai/reference/api/chat-memory.html)执行淘汰时使用的单位，并且等同于一次 `ChatClient` 调用连同其若干工具轮次所包含的内容；其中的一次模型调用称为一个 round（回合）。
+轮次是对话的原子单位：一条用户消息，加上直到下一条用户消息之前的全部内容，也就是 assistant 回复、工具调用和工具结果。它也是[[Chat Memory|聊天记忆]]执行淘汰时使用的单位，并且等同于一次 `ChatClient` 调用连同其若干工具轮次所包含的内容；其中的一次模型调用称为一个 round（回合）。
 
 > [!quote]- 英文原文
-> A turn is the atomic unit of a conversation: one user message plus everything up to the next user message, that is, the assistant replies, the tool calls and the tool results. It is the unit [chat memory](https://docs.spring.io/spring-ai/reference/api/chat-memory.html) evicts by too, and what one `ChatClient` call with its tool rounds amounts to; one model call within it is a round.
+> A turn is the atomic unit of a conversation: one user message plus everything up to the next user message, that is, the assistant replies, the tool calls and the tool results. It is the unit [[Chat Memory|chat memory]] evicts by too, and what one `ChatClient` call with its tool rounds amounts to; one model call within it is a round.
 
 ```text
 Turn 1: [USER "What is Spring AI?"]  [ASSISTANT "Spring AI is..."]

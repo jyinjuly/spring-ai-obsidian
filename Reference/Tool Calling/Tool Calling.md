@@ -204,6 +204,8 @@ class WeatherTools {
 > [!quote]- 英文原文
 > Add `@ToolParam` to describe individual parameters:
 
+[WeatherTools](idea-nav://idea/navigate/reference?project=spring-ai&fqn=com.tengeer.springai.toolcalling.tools.WeatherTools)  ^rcx6kb
+
 ```java
 class WeatherTools {
 
@@ -227,6 +229,8 @@ class WeatherTools {
 
 > [!quote]- 英文原文
 > For dynamic tool registration — when you don’t control the source class, or you want to build the tool definition at runtime — use `MethodToolCallback`:
+
+[methodToolCallback](idea-nav://idea/navigate/reference?project=spring-ai&fqn=com.tengeer.springai.toolcalling.ToolCallingTest.methodToolCallback)  ^3p8ow0
 
 ```java
 Method method = ReflectionUtils.findMethod(WeatherTools.class, "getWeather", String.class);
@@ -270,6 +274,8 @@ Spring AI 会自动发现应用上下文中的 `ToolCallback` bean，并通过 `
 
 > [!quote]- 英文原文
 > Spring AI automatically discovers `ToolCallback` beans in the application context and exposes them through the `ToolCallbackResolver` for name-based lookup. Define a tool once as a `@Bean` and inject it where needed:
+
+[toolCallbackBean](idea-nav://idea/navigate/reference?project=spring-ai&fqn=com.tengeer.springai.toolcalling.ToolCallingTest.toolCallbackBean)  ^1zu0ci
 
 ```java
 @Configuration(proxyBeanMethods = false)
@@ -392,10 +398,10 @@ ChatClient client = ChatClient.builder(chatModel)
 > [!quote]- 英文原文
 > Both blocking (`.call()`) and streaming (`.stream()`) modes are fully supported.
 
-`ToolCallingAdvisor` 是一个**递归 advisor**——它在循环的每一轮重新进入下游 advisor 链。结构化输出的校验重试以及其他循环式 advisor 模式都由同一机制驱动。底层模式参见 [Recursive Advisors](https://docs.spring.io/spring-ai/reference/api/advisors-recursive.html)。
+`ToolCallingAdvisor` 是一个**递归 advisor**——它在循环的每一轮重新进入下游 advisor 链。结构化输出的校验重试以及其他循环式 advisor 模式都由同一机制驱动。底层模式参见 [[Recursive Advisors]]。
 
 > [!quote]- 英文原文
-> `ToolCallingAdvisor` is a **recursive advisor** — it re-enters the downstream advisor chain on each iteration of the loop. The same mechanism drives structured-output validation retries and any other looped advisor pattern. See [Recursive Advisors](https://docs.spring.io/spring-ai/reference/api/advisors-recursive.html) for the underlying pattern.
+> `ToolCallingAdvisor` is a **recursive advisor** — it re-enters the downstream advisor chain on each iteration of the loop. The same mechanism drives structured-output validation retries and any other looped advisor pattern. See [[Recursive Advisors]] for the underlying pattern.
 
 `DefaultChatClient` 强制要求链中**恰好有一个 `ToolAdvisor`**。尝试注册第二个会以明确的错误失败。
 
@@ -442,10 +448,10 @@ chatClient.prompt("Write a hello world script to hello.py")
 ## 记忆与工具循环（Memory and the Tool Loop）
 
 > [!note] 说明
-> `MessageChatMemoryAdvisor` 与 `ChatMemory` API 自 2.1.0 起已废弃，将在 3.0.0 移除，改用[[Session Memory|会话记忆]]；参见 [Migrating to Session Memory](https://docs.spring.io/spring-ai/reference/api/chat-memory.html#chat-memory-migration)。会话记忆 advisor 默认位于循环内部；参见 [[ChatClient Integration|ChatClient 集成]]。
+> `MessageChatMemoryAdvisor` 与 `ChatMemory` API 自 2.1.0 起已废弃，将在 3.0.0 移除，改用[[Session Memory|会话记忆]]；参见 [[Chat Memory#迁移到会话记忆（Migrating to Session Memory）|Migrating to Session Memory]]。会话记忆 advisor 默认位于循环内部；参见 [[ChatClient Integration|ChatClient 集成]]。
 
 > [!quote]- 英文原文
-> `MessageChatMemoryAdvisor` and the `ChatMemory` API are deprecated since 2.1.0, for removal in 3.0.0, in favor of [[Session Memory|session memory]]; see [Migrating to Session Memory](https://docs.spring.io/spring-ai/reference/api/chat-memory.html#chat-memory-migration). The session memory advisor sits inside the loop by default; see [[ChatClient Integration|ChatClient Integration]].
+> `MessageChatMemoryAdvisor` and the `ChatMemory` API are deprecated since 2.1.0, for removal in 3.0.0, in favor of [[Session Memory|session memory]]; see [[Chat Memory#迁移到会话记忆（Migrating to Session Memory）|Migrating to Session Memory]]. The session memory advisor sits inside the loop by default; see [[ChatClient Integration|ChatClient Integration]].
 
 `MessageChatMemoryAdvisor` 相对 `ToolCallingAdvisor`（默认顺序 `HIGHEST_PRECEDENCE + 300`）的位置，决定了记忆存储能捕获多少对话上下文。
 
@@ -527,18 +533,18 @@ var chatClient = ChatClient.builder(chatModel)
 > [!quote]- 英文原文
 > As of 2.0, the built-in repositories that support the full message set are:
 
-- [InMemoryChatMemoryRepository](https://docs.spring.io/spring-ai/reference/api/chat-memory.html#_in_memory_repository)
+- [[Chat Memory#内存存储库（In-Memory Repository）|InMemoryChatMemoryRepository]]
 
-- [RedisChatMemoryRepository](https://docs.spring.io/spring-ai/reference/api/chat-memory.html#_redischatmemoryrepository)
+- [[Chat Memory#RedisChatMemoryRepository（RedisChatMemoryRepository）|RedisChatMemoryRepository]]
 
-- [Neo4jChatMemoryRepository](https://docs.spring.io/spring-ai/reference/api/chat-memory.html#_neo4j_chatmemoryrepository)
+- [[Chat Memory#Neo4j ChatMemoryRepository（Neo4j ChatMemoryRepository）|Neo4jChatMemoryRepository]]
 
 > [!quote]- 英文原文
-> - [InMemoryChatMemoryRepository](https://docs.spring.io/spring-ai/reference/api/chat-memory.html#_in_memory_repository)
+> - [[Chat Memory#内存存储库（In-Memory Repository）|InMemoryChatMemoryRepository]]
 >
-> - [RedisChatMemoryRepository](https://docs.spring.io/spring-ai/reference/api/chat-memory.html#_redischatmemoryrepository)
+> - [[Chat Memory#RedisChatMemoryRepository（RedisChatMemoryRepository）|RedisChatMemoryRepository]]
 >
-> - [Neo4jChatMemoryRepository](https://docs.spring.io/spring-ai/reference/api/chat-memory.html#_neo4j_chatmemoryrepository)
+> - [[Chat Memory#Neo4j ChatMemoryRepository（Neo4j ChatMemoryRepository）|Neo4jChatMemoryRepository]]
 
 它们中的任何一个在循环内都是安全的。
 
@@ -614,6 +620,8 @@ spring.ai.mcp.client.stdio.connections.my-server.args=-y,@modelcontextprotocol/s
 > [!quote]- 英文原文
 > MCP providers are deliberately **not** auto-registered with the `ChatClient` — they implement `ToolCallbackProvider`, but listing tools eagerly would force a network round-trip to every connected MCP server at startup. Inject the provider and wire it explicitly:
 
+[mcpTools](idea-nav://idea/navigate/reference?project=spring-ai&fqn=com.tengeer.springai.toolcalling.ToolCallingTest.mcpTools)  ^hx09cb
+
 ```java
 @Autowired SyncMcpToolCallbackProvider mcpTools;
 
@@ -648,6 +656,8 @@ chatClient.prompt()
     <artifactId>spring-ai-starter-mcp-server-webmvc</artifactId>
 </dependency>
 ```
+
+[localMcpServer](idea-nav://idea/navigate/reference?project=spring-ai&fqn=com.tengeer.springai.toolcalling.ToolCallingTest.localMcpServer)  ^b518sb
 
 ```java
 @Component

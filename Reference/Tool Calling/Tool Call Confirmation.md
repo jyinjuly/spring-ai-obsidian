@@ -391,10 +391,10 @@ String answer = chatClient.prompt()
 ### 由聊天记忆 advisor 保存对话（A Chat Memory Advisor Keeps the Conversation）
 
 > [!note] 说明
-> `MessageChatMemoryAdvisor` 与 `ChatMemory` API 自 2.1.0 起已废弃，将在 3.0.0 移除，改用[[Session Memory|会话记忆]]；参见[迁移到会话记忆](https://docs.spring.io/spring-ai/reference/api/chat-memory.html#chat-memory-migration)。
+> `MessageChatMemoryAdvisor` 与 `ChatMemory` API 自 2.1.0 起已废弃，将在 3.0.0 移除，改用[[Session Memory|会话记忆]]；参见[[Chat Memory#迁移到会话记忆（Migrating to Session Memory）|迁移到会话记忆]]。
 
 > [!quote]- 英文原文
-> `MessageChatMemoryAdvisor` and the `ChatMemory` API are deprecated since 2.1.0, for removal in 3.0.0, in favor of [[Session Memory|session memory]]; see [Migrating to Session Memory](https://docs.spring.io/spring-ai/reference/api/chat-memory.html#chat-memory-migration).
+> `MessageChatMemoryAdvisor` and the `ChatMemory` API are deprecated since 2.1.0, for removal in 3.0.0, in favor of [[Session Memory|session memory]]; see [[Chat Memory#迁移到会话记忆（Migrating to Session Memory）|Migrating to Session Memory]].
 
 记忆里已经持有用户消息与那个暂停的回复。只发送工具结果，也就是历史中的最后一条消息：
 

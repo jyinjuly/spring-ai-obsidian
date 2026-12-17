@@ -18,10 +18,10 @@ translated_at: 2026-12-14
 > [!quote]- 英文原文
 > `ToolCallingAdvisor` is the recursive advisor that owns the tool execution lifecycle in Spring AI 2.0. It is auto-registered by `DefaultChatClient` and drives the request/response loop until the model produces a response without tool calls.
 
-本页是构建器 API、配置项、钩子方法与扩展模式的参考。关于该循环的概念性介绍，见[[Tool Calling#工具调用循环（The Tool Calling Loop）|工具调用循环]]。关于更广泛的递归 advisor 模式，见[递归 advisor](https://docs.spring.io/spring-ai/reference/api/advisors-recursive.html)。
+本页是构建器 API、配置项、钩子方法与扩展模式的参考。关于该循环的概念性介绍，见[[Tool Calling#工具调用循环（The Tool Calling Loop）|工具调用循环]]。关于更广泛的递归 advisor 模式，见[[Recursive Advisors|递归 advisor]]。
 
 > [!quote]- 英文原文
-> This page is the reference for the builder API, configuration options, hook methods, and extension patterns. For the conceptual overview of the loop, see [[Tool Calling#工具调用循环（The Tool Calling Loop）|The Tool Calling Loop]]. For the broader recursive-advisor pattern, see [Recursive Advisors](https://docs.spring.io/spring-ai/reference/api/advisors-recursive.html).
+> This page is the reference for the builder API, configuration options, hook methods, and extension patterns. For the conceptual overview of the loop, see [[Tool Calling#工具调用循环（The Tool Calling Loop）|The Tool Calling Loop]]. For the broader recursive-advisor pattern, see [[Recursive Advisors]].
 
 ## 概览（Overview）
 
@@ -36,10 +36,10 @@ translated_at: 2026-12-14
 > The default `ToolCallingAdvisor.DEFAULT_ORDER` is `Ordered.HIGHEST_PRECEDENCE + 300`. This is higher than the default `MessageChatMemoryAdvisor` order (`HIGHEST_PRECEDENCE + 200`), which places memory advisors **outside** the tool loop by default. See [[Tool Calling#记忆与工具循环（Memory and the Tool Loop）|Memory and the Tool Loop]].
 
 > [!note] 说明
-> `MessageChatMemoryAdvisor` 与 `ChatMemory` API 自 2.1.0 起已废弃，将在 3.0.0 移除，改用[[Session Memory|会话记忆]]；参见[迁移到会话记忆](https://docs.spring.io/spring-ai/reference/api/chat-memory.html#chat-memory-migration)。
+> `MessageChatMemoryAdvisor` 与 `ChatMemory` API 自 2.1.0 起已废弃，将在 3.0.0 移除，改用[[Session Memory|会话记忆]]；参见[[Chat Memory#迁移到会话记忆（Migrating to Session Memory）|迁移到会话记忆]]。
 
 > [!quote]- 英文原文
-> `MessageChatMemoryAdvisor` and the `ChatMemory` API are deprecated since 2.1.0, for removal in 3.0.0, in favor of [[Session Memory|session memory]]; see [Migrating to Session Memory](https://docs.spring.io/spring-ai/reference/api/chat-memory.html#chat-memory-migration).
+> `MessageChatMemoryAdvisor` and the `ChatMemory` API are deprecated since 2.1.0, for removal in 3.0.0, in favor of [[Session Memory|session memory]]; see [[Chat Memory#迁移到会话记忆（Migrating to Session Memory）|Migrating to Session Memory]].
 
 ## 构建器（Builder）
 
@@ -524,7 +524,7 @@ chatClient.prompt("What day is tomorrow?")
 
 - [[Tool Call Confirmation|工具调用确认]] —— 暂停循环，直到人允许或拒绝工具调用
 
-- [递归 advisor](https://docs.spring.io/spring-ai/reference/api/advisors-recursive.html) —— 底层的递归 advisor 模式
+- [[Recursive Advisors|递归 advisor]] —— 底层的递归 advisor 模式
 
 - [advisor](https://docs.spring.io/spring-ai/reference/api/advisors.html) —— 更广泛的 advisor 体系
 
@@ -539,7 +539,7 @@ chatClient.prompt("What day is tomorrow?")
 >
 > - [[Tool Call Confirmation|Tool Call Confirmation]] — pausing the loop until a person allows or denies tool calls
 >
-> - [Recursive Advisors](https://docs.spring.io/spring-ai/reference/api/advisors-recursive.html) — the underlying recursive advisor pattern
+> - [[Recursive Advisors]] — the underlying recursive advisor pattern
 >
 > - [Advisors](https://docs.spring.io/spring-ai/reference/api/advisors.html) — the broader advisor system
 
