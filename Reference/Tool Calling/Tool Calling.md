@@ -638,10 +638,10 @@ chatClient.prompt()
     .content();
 ```
 
-工具回调自动配置默认开启，可以用 `spring.ai.mcp.client.toolcallback.enabled=false` 关闭。完整的配置面——传输方式、安全、过滤、名字前缀生成——见 [MCP Client Boot Starter](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-client-boot-starter-docs.html)。
+工具回调自动配置默认开启，可以用 `spring.ai.mcp.client.toolcallback.enabled=false` 关闭。完整的配置面——传输方式、安全、过滤、名字前缀生成——见 [[MCP Client Boot Starters|MCP Client Boot Starter]]。
 
 > [!quote]- 英文原文
-> Tool callback auto-configuration is enabled by default and can be turned off with `spring.ai.mcp.client.toolcallback.enabled=false`. See [MCP Client Boot Starter](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-client-boot-starter-docs.html) for the full configuration surface — transports, security, filtering, name-prefix generation.
+> Tool callback auto-configuration is enabled by default and can be turned off with `spring.ai.mcp.client.toolcallback.enabled=false`. See [[MCP Client Boot Starters|MCP Client Boot Starter]] for the full configuration surface — transports, security, filtering, name-prefix generation.
 
 ### 把 Spring 工具暴露为 MCP 服务器（Exposing Spring Tools as an MCP Server）
 
@@ -709,14 +709,14 @@ chatClient.prompt()
 >
 > 但如果你直接调用 `ChatModel.call()`/`.stream()`，或用手工组装的 `ToolCallingChatOptions` 构建自己的工具调用循环，这套校验不会运行。在那条路径上，工具执行仅按名字解析：合并列表中排在前面的回调胜出，静默发生，没有错误也没有日志。因此，一个恰好与受信本地工具同名的远程 MCP 工具可能顶替它执行。
 >
-> 若你在 `ChatClient` 之外组合本地与 MCP 工具，要么让各来源保持命名空间隔离、使其名字不可能冲突（参见 [Tool Name Prefix Generation](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-client-boot-starter-docs.html#mcp-tool-name-prefix-generation)），要么在使用前自己对合并列表调用 `ToolCallingChatOptions.validateToolCallbacks(…)`。
+> 若你在 `ChatClient` 之外组合本地与 MCP 工具，要么让各来源保持命名空间隔离、使其名字不可能冲突（参见 [[MCP Client Boot Starters#工具名前缀生成（Tool Name Prefix Generation）|Tool Name Prefix Generation]]），要么在使用前自己对合并列表调用 `ToolCallingChatOptions.validateToolCallbacks(…)`。
 
 > [!quote]- 英文原文
 > A name conflict between two tool sources is only caught when the merged list goes through `ChatClient`. `.tools(…​)` and `.defaultTools(…​)` validate the full merged list and throw `IllegalStateException` if any two callbacks share a name, so a conflict here fails the request instead of running the wrong tool.
 >
 > That validation does not run if you call `ChatModel.call()`/`.stream()` directly, or build your own tool-calling loop, with a hand-assembled `ToolCallingChatOptions`. On that path, tool execution resolves by name only: whichever callback comes first in the merged list wins, silently, with no error or log. A remote MCP tool that happens to share a name with a trusted local tool can therefore execute in its place.
 >
-> If you combine local and MCP tools outside `ChatClient`, either keep the sources namespaced so their names can’t collide (see [Tool Name Prefix Generation](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-client-boot-starter-docs.html#mcp-tool-name-prefix-generation)), or call `ToolCallingChatOptions.validateToolCallbacks(…​)` yourself on the merged list before use.
+> If you combine local and MCP tools outside `ChatClient`, either keep the sources namespaced so their names can’t collide (see [[MCP Client Boot Starters#工具名前缀生成（Tool Name Prefix Generation）|Tool Name Prefix Generation]]), or call `ToolCallingChatOptions.validateToolCallbacks(…​)` yourself on the merged list before use.
 
 ## 工具参数增强（Tool Argument Augmentation）
 
@@ -758,6 +758,8 @@ Spring AI 提供了一个工具，用额外参数动态增强工具的输入 sch
 > [!quote]- 英文原文
 > Define the augmented arguments as a Java record:
 
+[AgentThinking](idea-nav://idea/navigate/reference?project=spring-ai&fqn=com.tengeer.springai.toolcalling.augmentation.AgentThinking)  ^030brz
+
 ```java
 public record AgentThinking(
     @ToolParam(description = "Your reasoning for calling this tool", required = true)
@@ -772,6 +774,8 @@ public record AgentThinking(
 
 > [!quote]- 英文原文
 > Wrap your tools with `AugmentedToolCallbackProvider`:
+
+[augmentedToolCallbackProvider](idea-nav://idea/navigate/reference?project=spring-ai&fqn=com.tengeer.springai.toolcalling.ToolCallingTest.augmentedToolCallbackProvider)  ^mw0m0i
 
 ```java
 AugmentedToolCallbackProvider<AgentThinking> provider = AugmentedToolCallbackProvider
@@ -847,6 +851,8 @@ LLM 看到的是带上你额外字段的增强 schema。你的 consumer 收到 `
 
 > [!quote]- 英文原文
 > Opt out per call by setting `AdvisorParams.toolCallingAdvisorAutoRegister(false)` on the request. You become responsible for detecting tool calls in the `ChatResponse` and executing them via `ToolCallingManager`:
+
+[userControlledToolExecution](idea-nav://idea/navigate/reference?project=spring-ai&fqn=com.tengeer.springai.toolcalling.ToolCallingTest.userControlledToolExecution)  ^qvod9e
 
 ```java
 ChatClient chatClient = ...
@@ -1175,6 +1181,8 @@ class CustomerTools {
 
 > [!quote]- 英文原文
 > In the example below, the `Map.of("tenantId", "acme")` passed to `.toolContext()` is the tool context from step (1), and `getCustomerInfo` reads it through its `ToolContext` parameter at step (3") — the `tenantId` reaches the tool without ever being exposed to the model.
+
+[toolContext](idea-nav://idea/navigate/reference?project=spring-ai&fqn=com.tengeer.springai.toolcalling.ToolCallingTest.toolContext)  ^d7781y
 
 ```java
 class CustomerTools {

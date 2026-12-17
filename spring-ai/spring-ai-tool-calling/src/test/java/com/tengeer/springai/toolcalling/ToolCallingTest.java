@@ -1,14 +1,25 @@
 package com.tengeer.springai.toolcalling;
 
+import com.tengeer.springai.toolcalling.augmentation.AgentThinking;
+import com.tengeer.springai.toolcalling.tools.CustomerTools;
 import com.tengeer.springai.toolcalling.tools.DateTimeTools;
 import com.tengeer.springai.toolcalling.tools.WeatherTools;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
+import org.springframework.ai.chat.client.AdvisorParams;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.ChatClientResponse;
+import org.springframework.ai.chat.messages.UserMessage;
+import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.mcp.SyncMcpToolCallbackProvider;
+import org.springframework.ai.model.tool.ToolCallingChatOptions;
+import org.springframework.ai.model.tool.ToolCallingManager;
+import org.springframework.ai.model.tool.ToolExecutionResult;
 import org.springframework.ai.session.SessionService;
 import org.springframework.ai.session.advisor.SessionAdvisors;
+import org.springframework.ai.support.ToolCallbacks;
 import org.springframework.ai.tool.ToolCallback;
+import org.springframework.ai.tool.augment.AugmentedToolCallbackProvider;
 import org.springframework.ai.tool.method.MethodToolCallback;
 import org.springframework.ai.tool.support.ToolDefinitions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +33,7 @@ import org.springframework.web.client.RestTemplate;
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -210,6 +222,90 @@ public class ToolCallingTest {
         String callResult = callResp.getBody();
         log.info("tools/call = {}", callResult);
         assertThat(callResult).contains("Done");
+    }
+
+    /**
+     * [Tool Calling](obsidian://adv-uri?vault=spring-ai-obsidian&filepath=Reference%2FTool%20Calling%2FTool%20Calling.md&block=mw0m0i)
+     */
+    @Test
+    void augmentedToolCallbackProvider() {
+        AugmentedToolCallbackProvider<AgentThinking> callbackProvider = AugmentedToolCallbackProvider.<AgentThinking>builder()
+                .toolObject(new WeatherTools())             // 包装原始工具
+                .argumentType(AgentThinking.class)          // 增强模式类型
+                .argumentConsumer(event -> { // 增强内容的可选消费者
+                    AgentThinking thinking = event.arguments();
+                    log.info("Tool: {} | Confidence: {} | Reasoning: {}", event.toolDefinition().name(), thinking.confidence(), thinking.innerThought());
+                })
+                .removeExtraArgumentsAfterProcessing(true)
+                .build();
+
+        String sessionId = UUID.randomUUID().toString();
+
+        String response = this.chatClient
+                .prompt("你可以帮我查询一下北京今天的天气吗？")
+                .advisors(SessionAdvisors.session(sessionId))
+                .tools(callbackProvider)
+                .call()
+                .content();
+
+        log.info(response);
+    }
+
+    /**
+     * [Tool Calling](obsidian://adv-uri?vault=spring-ai-obsidian&filepath=Reference%2FTool%20Calling%2FTool%20Calling.md&block=qvod9e)
+     */
+    @Test
+    void userControlledToolExecution() {
+        ToolCallingManager toolCallingManager = ToolCallingManager.builder().build();
+        ToolCallback[] tools = ToolCallbacks.from(new WeatherTools());
+        ToolCallingChatOptions.Builder<?> chatOptionsBuilder = ToolCallingChatOptions.builder().toolCallbacks(tools);
+
+        ToolCallingChatOptions chatOptions = chatOptionsBuilder.build();
+
+        String userMessage = "你可以帮我查询一下北京今天的天气吗？";
+
+        String sessionId = UUID.randomUUID().toString();
+
+        ChatClientResponse response = chatClient.prompt()
+                .user(userMessage)
+                .options(chatOptionsBuilder)
+                .advisors(SessionAdvisors.session(sessionId))
+                .advisors(AdvisorParams.toolCallingAdvisorAutoRegister(false))
+                .call()
+                .chatClientResponse();
+
+        Prompt prompt = new Prompt(List.of(new UserMessage(userMessage)), chatOptions);
+        while (response.chatResponse() != null && response.chatResponse().hasToolCalls()) {
+            ToolExecutionResult result = toolCallingManager.executeToolCalls(prompt, response.chatResponse());
+            prompt = new Prompt(result.conversationHistory(), chatOptions);
+            response = chatClient.prompt()
+                    .messages(result.conversationHistory())
+                    .options(chatOptionsBuilder)
+                    .advisors(SessionAdvisors.session(sessionId))
+                    .advisors(AdvisorParams.toolCallingAdvisorAutoRegister(false))
+                    .call()
+                    .chatClientResponse();
+        }
+
+    }
+
+    /**
+     * [Tool Calling](obsidian://adv-uri?vault=spring-ai-obsidian&filepath=Reference%2FTool%20Calling%2FTool%20Calling.md&block=d7781y)
+     * {@link CustomerTools}
+     */
+    @Test
+    void toolContext() {
+        String sessionId = UUID.randomUUID().toString();
+
+        String response = this.chatClient
+                .prompt("Tell me more about the customer with ID 42")
+                .tools(new CustomerTools())
+                .advisors(SessionAdvisors.session(sessionId))
+                .toolContext(Map.of("tenantId", "acme"))
+                .call()
+                .content();
+
+        log.info(response);
     }
 
 }

@@ -8,7 +8,7 @@ spring:
     deepseek:
       api-key: sk-b35be0016d0a4b67a4bf9d77051eab81
       chat:
-        model: deepseek-v4-flash
+        model: deepseek-flash
     anthropic:
       api-key: sk-api-ZO3i09BlmBJ8etB-UQlBaME_2tnyDxRJb887imiEX7yjO4x1Lft8pyTvfv5XHXuXwMB65CX3sz9VVuSC_gE7GRwvM7COCqOVqY-zcv46hZeo9BCEH3u8ApA
       base-url: https://api.minimaxi.com/anthropic

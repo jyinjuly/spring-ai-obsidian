@@ -13,7 +13,7 @@ spring:
     deepseek:
       api-key: sk-b35be0016d0a4b67a4bf9d77051eab81
       chat:
-        model: deepseek-v4-flash
+        model: deepseek-flash
     session:
       repository:
         jdbc:
