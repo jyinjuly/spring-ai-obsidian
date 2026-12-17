@@ -1,0 +1,44 @@
+{
+  "[\"auto\",\"zh-Hans\",\"confidence\",\"cloud-api\",\"http://localhost:11434\",\"hy-mt3-1.8b-q4:latest\",\"https://api.deepseek.com\",\"deepseek-flash\",\"Translate from {sourceLanguage} to {targetLanguage}. Preserve terminology, numbers, formulas, citations, and paragraph breaks. Output only the translation.\",20,0.6,1.05,4096,\"\",true]": {
+    "translatedText": "信心",
+    "model": "deepseek-flash",
+    "timestamp": 1797514200502,
+    "version": 1
+  },
+  "[\"auto\",\"zh-Hans\",\"Augmentation\",\"cloud-api\",\"http://localhost:11434\",\"hy-mt3-1.8b-q4:latest\",\"https://api.deepseek.com\",\"deepseek-flash\",\"Translate from {sourceLanguage} to {targetLanguage}. Preserve terminology, numbers, formulas, citations, and paragraph breaks. Output only the translation.\",20,0.6,1.05,4096,\"\",true]": {
+    "translatedText": "增强",
+    "model": "deepseek-flash",
+    "timestamp": 1797514616453,
+    "version": 1
+  },
+  "[\"auto\",\"zh-Hans\",\"Your reasoning for calling this tool\",\"cloud-api\",\"http://localhost:11434\",\"hy-mt3-1.8b-q4:latest\",\"https://api.deepseek.com\",\"deepseek-flash\",\"Translate from {sourceLanguage} to {targetLanguage}. Preserve terminology, numbers, formulas, citations, and paragraph breaks. Output only the translation.\",20,0.6,1.05,4096,\"\",true]": {
+    "translatedText": "你调用此工具的理由",
+    "model": "deepseek-flash",
+    "timestamp": 1797514819927,
+    "version": 1
+  },
+  "[\"auto\",\"zh-Hans\",\"wrap the original tools\",\"cloud-api\",\"http://localhost:11434\",\"hy-mt3-1.8b-q4:latest\",\"https://api.deepseek.com\",\"deepseek-flash\",\"Translate from {sourceLanguage} to {targetLanguage}. Preserve terminology, numbers, formulas, citations, and paragraph breaks. Output only the translation.\",20,0.6,1.05,4096,\"\",true]": {
+    "translatedText": "封装原始工具",
+    "model": "deepseek-flash",
+    "timestamp": 1797517895530,
+    "version": 1
+  },
+  "[\"auto\",\"zh-Hans\",\"augmentation schema type\",\"cloud-api\",\"http://localhost:11434\",\"hy-mt3-1.8b-q4:latest\",\"https://api.deepseek.com\",\"deepseek-flash\",\"Translate from {sourceLanguage} to {targetLanguage}. Preserve terminology, numbers, formulas, citations, and paragraph breaks. Output only the translation.\",20,0.6,1.05,4096,\"\",true]": {
+    "translatedText": "增强模式类型",
+    "model": "deepseek-flash",
+    "timestamp": 1797517921434,
+    "version": 1
+  },
+  "[\"auto\",\"zh-Hans\",\"optional consumer of augmented content\",\"cloud-api\",\"http://localhost:11434\",\"hy-mt3-1.8b-q4:latest\",\"https://api.deepseek.com\",\"deepseek-flash\",\"Translate from {sourceLanguage} to {targetLanguage}. Preserve terminology, numbers, formulas, citations, and paragraph breaks. Output only the translation.\",20,0.6,1.05,4096,\"\",true]": {
+    "translatedText": "增强内容的可选消费者",
+    "model": "deepseek-flash",
+    "timestamp": 1797517962390,
+    "version": 1
+  },
+  "[\"auto\",\"zh-Hans\",\"Metadata controlling how the tool is handled (e.g. return-direct).\",\"cloud-api\",\"http://localhost:11434\",\"hy-mt3-1.8b-q4:latest\",\"https://api.deepseek.com\",\"deepseek-flash\",\"Translate from {sourceLanguage} to {targetLanguage}. Preserve terminology, numbers, formulas, citations, and paragraph breaks. Output only the translation.\",20,0.6,1.05,4096,\"\",true]": {
+    "translatedText": "控制工具处理方式的元数据（例如 return-direct）。",
+    "model": "deepseek-flash",
+    "timestamp": 1797521066160,
+    "version": 1
+  }
+}
